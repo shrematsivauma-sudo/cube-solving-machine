@@ -3962,6 +3962,11 @@ if(f){var c=f.cloneNode(true);c.removeAttribute('width');c.removeAttribute('heig
     setTimeout(cycle,1800);
   })();
 
+  /* open on the Home page the first time a link is opened (even a #logs link) */
+  try{
+    var seen=false;try{seen=sessionStorage.getItem('oreoSeen')==='1';sessionStorage.setItem('oreoSeen','1');}catch(e){}
+    if(!seen&&location.hash&&location.hash!=='#home'){history.replaceState(null,'',location.pathname+location.search);}
+  }catch(e){}
   route();
 })();
 </script>
